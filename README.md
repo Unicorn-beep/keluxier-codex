@@ -4,6 +4,20 @@
 
 ![可露希尔 Codex 预览](assets/preview/codex-closure-preview.png)
 
+## 这不是下载即用的安装包
+
+本仓库是**源码与适配资源仓库**，不是预编译的 `.app`、`.dmg` 或一键安装包。GitHub 仓库中不包含官方 Codex 应用本体，因此下载仓库后不能直接双击获得完整增强版。
+
+要获得包含主题、桌宠、语音、右键控制台和思考面板的完整版本，需要：
+
+1. 使用 macOS。
+2. 本机已经安装官方 Codex。
+3. 本机具备 Node.js、npm、`ditto`、`plutil` 和 `codesign`。
+4. 在仓库目录运行 `CLOSURE_REPLACE=1 bash scripts/build-app.sh`。
+5. 等待脚本在 `~/Applications/Codex Closure.app` 生成本地增强副本。
+
+只复制 `assets/pet/` 或运行 `scripts/install-pet.sh`，得到的是**官方 Codex 原生桌宠**，不包含完整增强版功能。
+
 > 本项目不是 OpenAI、DeepSeek、《明日方舟》或鹰角网络的官方项目。角色美术和音频权利归原权利人所有，详见 [NOTICE.md](NOTICE.md)。
 
 ## 功能
@@ -30,6 +44,8 @@ scripts/                构建和宠物安装脚本
 ## 构建增强版
 
 只支持 macOS，并且要求本机已经安装官方 Codex Desktop。
+
+当前没有可直接下载的成品应用。下面的命令会读取本机官方 Codex，生成一个独立的本地增强副本：
 
 ```bash
 node --check src/overlay/closure-overlay.js
@@ -68,6 +84,8 @@ bash scripts/install-pet.sh
 ```
 
 然后打开 **Settings → Pets → Refresh**，选择「可露希尔」。主题字段见 [assets/pet/theme.json](assets/pet/theme.json)。
+
+这种方式只安装 `assets/pet/pet.json` 和精灵图，不会安装 `src/overlay/`、`src/host/`、日语语音或右键控制台。
 
 ## 数据与网络
 
