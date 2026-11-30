@@ -1,5 +1,11 @@
 # 可露希尔 Codex
 
+[![GitHub Public](https://img.shields.io/badge/GitHub-Public-181717?logo=github)](https://github.com/Unicorn-beep/keluxier-codex)
+[![Code License: MIT](https://img.shields.io/badge/code_license-MIT-yellow.svg)](LICENSE)
+[![Font License: OFL 1.1](https://img.shields.io/badge/font_license-OFL--1.1-blue.svg)](assets/runtime/fonts/LICENSE-FONT)
+[![Game Assets: Personal Use Only](https://img.shields.io/badge/game_assets-personal_use_only-red.svg)](NOTICE.md)
+[![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey.svg)](#从零构建增强版)
+
 把 `dsh-closure-skin` 与 `dsh-closure-pet` 中的可露希尔主题、桌宠、语音和状态展示适配到 Codex Desktop 的个人同人项目。
 
 ![可露希尔 Codex 主界面预览](assets/preview/codex-closure-main.png)
@@ -221,6 +227,15 @@ bash scripts/install-pet.sh
 ## 版权
 
 项目代码按 MIT 许可证提供。角色形象、动画、游戏截图、音效与语音不属于 MIT 授权范围，仅限个人学习与同人使用。不得商业售卖、牟利或未经授权再分发。
+
+## 许可证与资产标识
+
+| 标识 | 适用范围 | 说明 |
+| --- | --- | --- |
+| [MIT](LICENSE) | 移植适配代码 | 可复用、修改和分发，但必须保留版权与许可声明 |
+| [OFL 1.1](assets/runtime/fonts/LICENSE-FONT) | Fusion Pixel、Orbitron 字体 | 遵循 SIL Open Font License，分发时保留完整许可 |
+| [Personal Use Only](NOTICE.md) | 角色美术、动画、音效和语音 | 权利归原权利人，不属于 MIT 或 OFL，禁止商业使用和未经授权再分发 |
+| [Unofficial](NOTICE.md) | 项目整体 | 与 OpenAI、DeepSeek、鹰角网络均无隶属或授权关系 |
 
 上游项目：
 
