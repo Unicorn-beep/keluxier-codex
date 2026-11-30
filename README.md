@@ -41,16 +41,106 @@ assets/app/             应用图标与签名 entitlement
 scripts/                构建和宠物安装脚本
 ```
 
-## 构建增强版
+## 从零构建增强版
 
-只支持 macOS，并且要求本机已经安装官方 Codex Desktop。
+只支持 macOS，并且要求本机已经安装官方 Codex Desktop。构建过程不会重新编译 Codex，而是复制本机官方应用，向副本的 `app.asar` 注入本项目资源，然后重新打包和本机签名。
 
-当前没有可直接下载的成品应用。下面的命令会读取本机官方 Codex，生成一个独立的本地增强副本：
+当前没有可直接下载的成品应用，请按下面的步骤构建。
+
+### 1. 检查环境
+
+需要 Node.js 20 或更高版本、npm、Git 和 Xcode Command Line Tools。建议至少预留 5 GB 磁盘空间。
+
+```bash
+node --version
+npm --version
+git --version
+xcode-select -p
+ls -d /Applications/ChatGPT.app
+```
+
+如果 `xcode-select -p` 提示未安装命令行工具，先执行：
+
+```bash
+xcode-select --install
+```
+
+如果官方 Codex 不在 `/Applications/ChatGPT.app`，请找到实际路径，并在构建时通过 `CLOSURE_SOURCE_APP` 指定。
+
+### 2. 克隆并进入仓库
+
+```bash
+git clone git@github.com:Unicorn-beep/closure-codex.git
+cd closure-codex
+```
+
+也可以使用 GitHub Desktop 或本机现有的仓库副本。
+
+### 3. 可选：先检查注入代码
+
+这一步不会修改应用：
 
 ```bash
 node --check src/overlay/closure-overlay.js
 node --check src/host/server.js
+node --check src/overlay/prepare-package.mjs
+```
+
+### 4. 执行构建
+
+首次构建：
+
+```bash
+bash scripts/build-app.sh
+```
+
+如果 `~/Applications/Codex Closure.app` 已经存在，需要重新构建时：
+
+```bash
 CLOSURE_REPLACE=1 bash scripts/build-app.sh
+```
+
+`CLOSURE_REPLACE=1` 会先把旧版本移动到 `.work/backups/`，再创建新版本。不要使用 `sudo` 运行构建脚本。
+
+构建过程会依次完成：
+
+1. 复制 `/Applications/ChatGPT.app` 到 `~/Applications/Codex Closure.app`。
+2. 解包应用副本中的 `app.asar`。
+3. 向 preload、early-bootstrap 和渲染页面加入可露希尔注入层。
+4. 复制宠物、主题、字体、音效、日语语音和本地服务。
+5. 使用 `@electron/asar` 重新打包。
+6. 修正 `ElectronAsarIntegrity`，避免启动时被 ASAR 校验拦截。
+7. 修改副本名称、Bundle ID 和图标。
+8. 使用本机临时签名重新签名应用。
+
+构建成功后会显示：
+
+```text
+Built /Users/<你的用户名>/Applications/Codex Closure.app
+ASAR integrity: <哈希>
+Build workspace kept at .../.work/build.<随机后缀>
+```
+
+临时构建目录默认保留，便于排查失败原因。
+
+### 5. 启动与验证
+
+```bash
+open -na "$HOME/Applications/Codex Closure.app"
+```
+
+如果 macOS 首次阻止打开本机签名应用，请前往 **系统设置 → 隐私与安全性**，允许打开 `Codex Closure`。
+
+启动几秒后检查本地状态服务：
+
+```bash
+curl -sS http://127.0.0.1:17361/health
+```
+
+正常结果类似：
+
+```json
+{"ok":true,"pid":12345,"parentPid":12300}
 ```
 
 默认参数：
@@ -59,9 +149,13 @@ CLOSURE_REPLACE=1 bash scripts/build-app.sh
 官方应用：/Applications/ChatGPT.app
 输出应用：~/Applications/Codex Closure.app
 标识符： local.unicorn-beep.codex-closure
+构建目录：<仓库>/.work/build.<随机后缀>
+旧版本备份：<仓库>/.work/backups/
 ```
 
-可以覆盖：
+### 6. 自定义路径和标识符
+
+可以覆盖默认值：
 
 ```bash
 CLOSURE_SOURCE_APP="/Applications/ChatGPT.app" \
@@ -71,9 +165,19 @@ CLOSURE_REPLACE=1 \
 bash scripts/build-app.sh
 ```
 
-脚本会复制官方应用，解包副本的 `app.asar`，注入预加载层与运行时资源，重新打包、修正 ASAR 完整性哈希并进行本机临时签名。正式运行前，macOS 可能仍要求首次打开本地签名应用。
-
 增强版不会自动跟随 Codex 更新。官方 Codex 升级后，需要重新执行构建。
+
+### 7. 常见构建问题
+
+`npm: command not found`：安装 Node.js LTS，重新打开终端，再确认 `node --version` 和 `npm --version` 都有输出。
+
+`Missing required command`：按提示安装缺失命令。`ditto`、`plutil` 和 `codesign` 通常由 macOS 或 Xcode Command Line Tools 提供。
+
+`Official Codex app not found`：使用 `CLOSURE_SOURCE_APP="/实际路径/ChatGPT.app"` 指定官方应用。
+
+`Target already exists`：关闭现有 `Codex Closure` 后，使用 `CLOSURE_REPLACE=1 bash scripts/build-app.sh`。旧版本会保留在 `.work/backups/`。
+
+应用启动失败或没有桌宠：先查看 `~/.codex/closure-host.log`，再检查构建输出中 `.work/build.<随机后缀>` 目录。官方 Codex 更新后，旧注入层可能因页面结构变化失效，需要重新构建。
 
 ## 只安装官方宠物
 
