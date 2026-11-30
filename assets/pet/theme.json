@@ -1,0 +1,39 @@
+{
+  "appearanceTheme": "dark",
+  "appearanceDarkChromeTheme": {
+    "accent": "#7e0ee4",
+    "accentSource": "custom",
+    "contrast": 82,
+    "fonts": {
+      "code": "\"Cascadia Mono\", \"JetBrains Mono\", monospace",
+      "content": "\"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "ui": "\"PingFang SC\", \"Microsoft YaHei\", sans-serif"
+    },
+    "ink": "#f4f0ff",
+    "opaqueWindows": true,
+    "semanticColors": {
+      "diffAdded": "#22c55e",
+      "diffRemoved": "#fb7185",
+      "skill": "#fbbf24"
+    },
+    "surface": "#0a0b16"
+  },
+  "appearanceLightChromeTheme": {
+    "accent": "#7e0ee4",
+    "accentSource": "custom",
+    "contrast": 82,
+    "fonts": {
+      "code": "\"Cascadia Mono\", \"JetBrains Mono\", monospace",
+      "content": "\"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "ui": "\"PingFang SC\", \"Microsoft YaHei\", sans-serif"
+    },
+    "ink": "#120e1b",
+    "opaqueWindows": true,
+    "semanticColors": {
+      "diffAdded": "#087f75",
+      "diffRemoved": "#c1365d",
+      "skill": "#9a6500"
+    },
+    "surface": "#f2f2f7"
+  }
+}

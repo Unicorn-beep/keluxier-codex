@@ -1,0 +1,11 @@
+{
+  "name": "closure-codex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "可露希尔 Codex theme, pet and status overlay",
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/overlay/closure-overlay.js && node --check src/host/server.js && node --check src/overlay/prepare-package.mjs"
+  }
+}
+
