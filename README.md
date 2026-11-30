@@ -81,8 +81,8 @@ xcode-select --install
 ### 2. 克隆并进入仓库
 
 ```bash
-git clone git@github.com:Unicorn-beep/closure-codex.git
-cd closure-codex
+git clone git@github.com:Unicorn-beep/keluxier-codex.git
+cd keluxier-codex
 ```
 
 也可以使用 GitHub Desktop 或本机现有的仓库副本。
