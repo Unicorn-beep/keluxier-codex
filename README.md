@@ -61,11 +61,10 @@ scripts/                构建和宠物安装脚本
 
 ### 1. 检查环境
 
-需要 Node.js 20 或更高版本、npm、Git 和 Xcode Command Line Tools。建议至少预留 5 GB 磁盘空间。
+需要 Node.js 20 或更高版本、Git 和 Xcode Command Line Tools。构建脚本会优先使用 `npm`，其次使用 `pnpm`，也会自动查找 Codex Desktop 自带的 pnpm 运行时。建议至少预留 5 GB 磁盘空间。
 
 ```bash
 node --version
-npm --version
 git --version
 xcode-select -p
 ls -d /Applications/ChatGPT.app
@@ -181,7 +180,7 @@ bash scripts/build-app.sh
 
 ### 7. 常见构建问题
 
-`npm: command not found`：安装 Node.js LTS，重新打开终端，再确认 `node --version` 和 `npm --version` 都有输出。
+`npm: command not found`：不需要为此单独安装 npm。脚本会自动尝试系统 `pnpm` 和 Codex Desktop 自带的 pnpm 运行时；仍然失败时再安装 Node.js LTS。
 
 `Missing required command`：按提示安装缺失命令。`ditto`、`plutil` 和 `codesign` 通常由 macOS 或 Xcode Command Line Tools 提供。
 

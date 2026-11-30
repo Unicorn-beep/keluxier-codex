@@ -15,5 +15,7 @@ const require = createRequire(path.join(toolRoot, "package.json"));
 const asarModulePath = require.resolve("@electron/asar");
 const { getRawHeader } = await import(pathToFileURL(asarModulePath).href);
 const header = getRawHeader(path.resolve(asarFile));
-process.stdout.write(crypto.createHash("sha256").update(header).digest("hex"));
+process.stdout.write(
+  crypto.createHash("sha256").update(header.headerString).digest("hex"),
+);
 
