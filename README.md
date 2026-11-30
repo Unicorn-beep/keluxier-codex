@@ -2,7 +2,7 @@
 
 把 `dsh-closure-skin` 与 `dsh-closure-pet` 中的可露希尔主题、桌宠、语音和状态展示适配到 Codex Desktop 的个人同人项目。
 
-![可露希尔 Codex 预览](assets/preview/codex-closure-preview.png)
+![可露希尔 Codex 主界面预览](assets/preview/codex-closure-main.png)
 
 ## 这不是下载即用的安装包
 
@@ -19,6 +19,18 @@
 只复制 `assets/pet/` 或运行 `scripts/install-pet.sh`，得到的是**官方 Codex 原生桌宠**，不包含完整增强版功能。
 
 > 本项目不是 OpenAI、DeepSeek、《明日方舟》或鹰角网络的官方项目。角色美术和音频权利归原权利人所有，详见 [NOTICE.md](NOTICE.md)。
+
+## 效果预览
+
+主界面效果：CRT 扫描线、紫青色主题、可露希尔桌宠、峰谷状态挂牌和底部输入区。
+
+![可露希尔 Codex 主界面效果](assets/preview/codex-closure-main.png)
+
+桌宠精灵与左右视线帧：
+
+![可露希尔宠物精灵预览](assets/pet/preview.png)
+
+预览图已裁去对话历史、项目名称和文件路径。
 
 ## 功能
 
